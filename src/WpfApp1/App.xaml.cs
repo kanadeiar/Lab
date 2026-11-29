@@ -22,7 +22,7 @@ namespace WpfApp1
 
             await _host.StartAsync();
 
-            MainWindow mainWindow = Provider.GetRequiredService<MainWindow>();
+            var mainWindow = Provider.GetRequiredService<MainWindow>();
             mainWindow.Show();
         }
 
