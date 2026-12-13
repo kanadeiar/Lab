@@ -5,9 +5,9 @@ using OpenAI.Chat;
 
 ConsoleHelper.PrintHeader("Лаборатория", "Опытное приложение");
 
-var endpoint = "https://polza.ai/api/v1";
-var model = "deepseek/deepseek-v4.1-flash";
-var apiKey = "pza_Qog-GF_ZAd0lW0OJEH2_GK5_IJaxGbiN"; // не забывать каждый раз активировать ключ для использования и отключать его потом
+var endpoint = "http://localhost:11434/v1";
+var model = "qwen2.5:latest";
+var apiKey = "ollama";
 
 var aiAgent = new OpenAIClient(new ApiKeyCredential(apiKey), new OpenAIClientOptions { Endpoint = new Uri(endpoint) })
     .GetChatClient(model)
