@@ -3,17 +3,28 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:WpfApp1.ViewModels"
         xmlns:local="clr-namespace:WpfApp1"
         mc:Ignorable="d"
         Height="500"
         Width="800"
         WindowStartupLocation="CenterScreen"
         ResizeMode="CanResizeWithGrip"
+        d:DataContext="{d:DesignInstance vm:MainWindowViewModel, IsDesignTimeCreatable=True}"
         DataContext="{Binding MainWindowViewModel, Source={StaticResource Locator}}"
         Title="{Binding Title}">
     <DockPanel>
         <Menu DockPanel.Dock="Top">
             <MenuItem Header="Главное меню">
+                <MenuItem Header="Новый файл"
+                          Cursor="Hand"
+                          Command="{Binding NewFileCommand}"/>
+                <MenuItem Header="Открыть файл"
+                          Cursor="Hand"
+                          Command="{Binding OpenFileCommand}"/>
+                <MenuItem Header="Соханить файл"
+                          Cursor="Hand"
+                          Command="{Binding SaveFileCommand}"/>
                 <Separator/>
                 <MenuItem Header="Выход"
                           Cursor="Hand"
@@ -34,7 +45,7 @@
             </StatusBarItem>
         </StatusBar>
         <Grid Margin="4">
-            
+            <TextBox Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}"/>
         </Grid>
     </DockPanel>
 </Window>

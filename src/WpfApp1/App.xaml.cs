@@ -1,26 +1,37 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 using System.Windows;
 using WpfApp1.ViewModels;
+using WpfApp1.Windows;
 
 namespace WpfApp1
 {
     public partial class App : Application
     {
-        public static IServiceProvider Provider => field ??= getServices()
-            .BuildServiceProvider();
+        private static IHost _host = default!;
+        public static IServiceProvider Provider => _host.Services;
 
-        private static IServiceCollection getServices()
+        private async void AppStartup(object sender, StartupEventArgs e)
         {
-            var services = new ServiceCollection();
-            initServices(services);
-            return services;
+            var builder = Host.CreateApplicationBuilder();
+
+            builder.Services.AddScoped<MainWindowViewModel>();
+            builder.Services.AddSingleton<MainWindow>();
+
+            _host = builder.Build();
+
+            await _host.StartAsync();
+
+            var mainWindow = Provider.GetRequiredService<MainWindow>();
+            mainWindow.Show();
         }
 
-        private static void initServices(IServiceCollection services)
+        private async void AppExit(object sender, ExitEventArgs e)
         {
-            services.AddScoped<MainWindowViewModel>();
-
-
+            using (_host)
+            {
+                await _host.StopAsync();
+            }
         }
     }
 }

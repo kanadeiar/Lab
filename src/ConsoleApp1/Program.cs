@@ -1,8 +1,19 @@
-﻿ConsoleHelper.PrintHeader("Лаборатория", "Опытное приложение");
+﻿using System.ClientModel;
+using ConsoleApp1.Samples;
+using Microsoft.Agents.AI;
+using OpenAI;
+using OpenAI.Chat;
 
-string name = ConsoleHelper.ReadLineFromConsole("Пожалуйста, введите своё имя") ?? "";
+ConsoleHelper.PrintHeader("Лаборатория", "Опытное приложение");
 
-ConsoleHelper.PrintLine($"Ваше имя: {name}");
+try
+{
+    await Sample2.BasicAgentApp();
+}
+catch (Exception ex)
+{
+    Console.WriteLine(ex);
+}
 
 ConsoleHelper.PrintFooter("Благодарим за использование! Нажмите любую кнопку для выхода...");
 
