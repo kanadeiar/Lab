@@ -1,34 +1,18 @@
 ﻿using System.ClientModel;
+using ConsoleApp1.Samples;
 using Microsoft.Agents.AI;
 using OpenAI;
 using OpenAI.Chat;
 
 ConsoleHelper.PrintHeader("Лаборатория", "Опытное приложение");
 
-var endpoint = "http://localhost:11434/v1";
-var model = "qwen2.5:latest";
-var apiKey = "ollama";
-
-var aiAgent = new OpenAIClient(new ApiKeyCredential(apiKey), new OpenAIClientOptions { Endpoint = new Uri(endpoint) })
-    .GetChatClient(model)
-    .AsAIAgent(instructions: "Вы - дружелюбный помощник. Отвечаете кратко и всегда по-русски");
-    //.AsAIAgent(instructions: "Вы - токсичный агент, который всегда отвечает саркастично и всегда по русски");
-
-while(true)
+try
 {
-    var question = ConsoleHelper.ReadLineFromConsole("Вопрос");
-    if (string.IsNullOrEmpty(question))
-        break;
-
-    try
-    {
-        var answer = await aiAgent.RunAsync(question);
-        ConsoleHelper.PrintLine($"Ответ: {answer}");
-    }
-    catch (Exception ex)
-    {
-        ConsoleHelper.PrintLine($"Ошибка: {ex}");
-    }
+    await Sample2.BasicAgentApp();
+}
+catch (Exception ex)
+{
+    Console.WriteLine(ex);
 }
 
 ConsoleHelper.PrintFooter("Благодарим за использование! Нажмите любую кнопку для выхода...");
