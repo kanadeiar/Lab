@@ -8,7 +8,7 @@ ConsoleHelper.PrintHeader("Лаборатория", "Опытное прилож
 
 try
 {
-    await Sample2.BasicAgentApp();
+    await Sample2.MemoryAgentApp();
 }
 catch (Exception ex)
 {
