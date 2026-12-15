@@ -1,5 +1,6 @@
-﻿using Microsoft.Win32;
-using System.IO;
+﻿using OpenAI;
+using OpenAI.Chat;
+using System.ClientModel;
 using System.Windows;
 using System.Windows.Input;
 using WpfApp1.Commands;
@@ -8,50 +9,52 @@ namespace WpfApp1.ViewModels;
 
 public class MainWindowViewModel : Base.ViewModelBase
 {
-    /// <summary>
-    /// Редактируемый в редакторе текст
-    /// </summary>
-    public string Text
+    public string Instruction
     {
-        get;
+        get => field;
+        set => Set(ref field, value);
+    } = "Вы - токсичный агент, который всегда отвечает зло, саркастично. Людей обидно обзываешь. Отвечаешь всегда по русски";
+        //= "Вы - дружелюбный помощник. Отвечаете кратко и всегда по-русски";
+
+    public string Question
+    {
+        get => field;
         set => Set(ref field, value);
     } = string.Empty;
 
-    public ICommand NewFileCommand => field ??=
-        new LambdaCommand(OnNewFileCommandExecuted);
-    private void OnNewFileCommandExecuted(object? p)
+    public ICommand QuestionCommand => field ??=
+        new LambdaCommand(OnQuestionCommandExecuted, CanQuestionCommandExecute);
+    private bool CanQuestionCommandExecute(object? _) => string.IsNullOrEmpty(Question) == false;
+    private async void OnQuestionCommandExecuted(object? _)
     {
-        Text = string.Empty;
-    }
+        var endpoint = "https://polza.ai/api/v1";
+        var model = "deepseek/deepseek-v4.1-flash";
+        var apiKey = "pza_Qog-GF_ZAd0lW0OJEH2_GK5_IJaxGbiN"; // не забывать каждый раз активировать ключ для использования и отключать его потом
 
-    public ICommand OpenFileCommand => field ??=
-        new LambdaCommand(OnOpenFileCommandExecuted);
-    private void OnOpenFileCommandExecuted(object? p)
-    {
-        var dialog = new OpenFileDialog();
-        var result = dialog.ShowDialog();
-        if (result == true)
+        var aiAgent = new OpenAIClient(new ApiKeyCredential(apiKey), new OpenAIClientOptions { Endpoint = new Uri(endpoint) })
+            .GetChatClient(model)
+            .AsAIAgent(instructions: Instruction);
+
+        var question = Question;
+        if (string.IsNullOrEmpty(question))
+            return;
+
+        try
         {
-            if (File.Exists(dialog.FileName))
-            {
-                var text = File.ReadAllText(dialog.FileName);
-                Text = text;
-            }
+            var answer = await aiAgent.RunAsync(question);
+            Answer = answer.Text;
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"Ошибка: {ex}", "Ошибка при выполнении запроса");
         }
     }
 
-    public ICommand SaveFileCommand => field ??=
-        new LambdaCommand(OnSaveFileCommandExecuted);
-    private void OnSaveFileCommandExecuted(object? p)
+    public string Answer
     {
-        var dialog = new SaveFileDialog();
-        var result = dialog.ShowDialog();
-        if (result == true)
-        {
-            var text = Text;
-            File.WriteAllText(dialog.FileName, text);
-        }
-    }
+        get => field;
+        set => Set(ref field, value);
+    } = string.Empty;
 
     #region Вспомогательное
 
