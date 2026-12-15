@@ -8,12 +8,12 @@ ConsoleHelper.PrintHeader("Лаборатория", "Опытное прилож
 
 try
 {
-    await Sample2.MemoryAgentApp();
+    await Sample2.StreamAgentApp();
 }
 catch (Exception ex)
 {
     Console.WriteLine(ex);
 }
 
-ConsoleHelper.PrintFooter("Благодарим за использование! Нажмите любую кнопку для выхода...");
+ConsoleHelper.PrintFooter("\nБлагодарим за использование! Нажмите любую кнопку для выхода...");
 
