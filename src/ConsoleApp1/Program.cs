@@ -8,7 +8,7 @@ ConsoleHelper.PrintHeader("Лаборатория", "Опытное прилож
 
 try
 {
-    await Sample2.StreamAgentApp();
+    await Sample2.StrucruredBufferedStreamAgentApp();
 }
 catch (Exception ex)
 {
