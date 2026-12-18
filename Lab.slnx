@@ -1,6 +1,9 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/ConsoleApp1/ConsoleApp1.csproj" Id="7e7190ba-3358-4b35-913b-d378fd566f89" />
+    <Project Path="src/PythonApplication1/PythonApplication1.pyproj" Type="888888a0-9f3d-457c-b088-3a5042f75d52" Id="86cb7d2e-7931-44d6-a6a6-2207e105fc11">
+      <Build Project="false" />
+    </Project>
     <Project Path="src/WebApplication1/WebApplication1.csproj" Id="c622b45a-3371-4b3d-a9f3-b499624bc9ef" />
     <Project Path="src/WpfApp1/WpfApp1.csproj" Id="b2922d53-427b-490d-ae9e-21667c015030" />
   </Folder>
