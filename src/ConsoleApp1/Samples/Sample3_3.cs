@@ -1,6 +1,4 @@
 ﻿using Microsoft.Agents.AI;
-using Microsoft.CodeAnalysis.CSharp.Scripting;
-using Microsoft.CodeAnalysis.Scripting;
 using Microsoft.Extensions.AI;
 using OpenAI;
 using System.ClientModel;
@@ -14,8 +12,8 @@ public static class Sample3_3
     public static async Task SandboxApp()
     {
         var endpoint = "https://polza.ai/api/v1";
-        var model = "deepseek/deepseek-v4.1-flash";
-        //var model = "qwen/qwen3.5-9b";
+        //var model = "deepseek/deepseek-v4.1-flash";
+        var model = "qwen/qwen3.5-9b";
         var apiKey = "pza_Qog-GF_ZAd0lW0OJEH2_GK5_IJaxGbiN";
 
         AIAgent agent = new OpenAIClient(
