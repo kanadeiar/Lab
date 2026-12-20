@@ -2,6 +2,8 @@
   <Folder Name="/src/">
     <Project Path="src/ConsoleApp1/ConsoleApp1.csproj" Id="7e7190ba-3358-4b35-913b-d378fd566f89" />
     <Project Path="src/WebApplication1/WebApplication1.csproj" Id="c622b45a-3371-4b3d-a9f3-b499624bc9ef" />
+    <Project Path="src/WebApplication2/WebApplication2.csproj" Id="7c088d9c-9ebc-46f2-8a80-34f0aaf02f26" />
+    <Project Path="src/WebApplication3/WebApplication3.csproj" Id="59e30bf9-8698-4546-9b24-036135b5703c" />
     <Project Path="src/WpfApp1/WpfApp1.csproj" Id="b2922d53-427b-490d-ae9e-21667c015030" />
   </Folder>
   <Folder Name="/tests/">
