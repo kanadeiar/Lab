@@ -13,7 +13,6 @@ public static class Sample4_2
 {
     public static async Task StudentCardSample()
     {
-
         var endpoint = "https://polza.ai/api/v1";
         var model = "qwen/qwen3.5-9b";
         var apiKey = "pza_Qog-GF_ZAd0lW0OJEH2_GK5_IJaxGbiN";
