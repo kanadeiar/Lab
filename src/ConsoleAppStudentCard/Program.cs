@@ -1,9 +1,4 @@
 ﻿using ConsoleAppStudentCard.Samples;
-using Microsoft.Agents.AI;
-using Microsoft.Extensions.AI;
-using OpenAI;
-using OpenAI.Chat;
-using System.ClientModel;
 
 ConsoleHelper.PrintHeader("Лаборатория", "Опытное приложение");
 
