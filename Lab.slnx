@@ -2,6 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/ConsoleApp1/ConsoleApp1.csproj" Id="7e7190ba-3358-4b35-913b-d378fd566f89" />
     <Project Path="src/ConsoleApp2/ConsoleApp2.csproj" Id="daf4d204-5278-42f0-98f3-233407371cc7" />
+    <Project Path="src/ConsoleAppDialogArchive/ConsoleAppDialogArchive.csproj" Id="dde59c37-8c8f-48e0-8e05-c594eb197f2c" />
     <Project Path="src/ConsoleAppFileMemory/ConsoleAppFileMemory.csproj" Id="e9c58720-c01b-4a17-84df-b020417d85c8" />
     <Project Path="src/ConsoleAppStudentCard/ConsoleAppStudentCard.csproj" Id="f16fdd3d-ab95-4085-9cf6-dd25b6e7145f" />
     <Project Path="src/WebApplication1/WebApplication1.csproj" Id="c622b45a-3371-4b3d-a9f3-b499624bc9ef" />
