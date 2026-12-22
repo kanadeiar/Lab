@@ -8,7 +8,7 @@ ConsoleHelper.PrintHeader("Лаборатория", "Опытное прилож
 
 try
 {
-    await Sample3_5.HumanApprovalApp();
+    await Sample1.LocalEasySample();
 }
 catch (Exception ex)
 {
