@@ -6,7 +6,7 @@
         xmlns:vm="clr-namespace:WpfApp1.ViewModels"
         xmlns:local="clr-namespace:WpfApp1"
         mc:Ignorable="d"
-        Height="500"
+        Height="900"
         Width="800"
         WindowStartupLocation="CenterScreen"
         ResizeMode="CanResizeWithGrip"
@@ -39,17 +39,39 @@
             <StackPanel>
                 <TextBlock Text="Инструкция:"/>
                 <TextBox Text="{Binding Instruction}" TextWrapping="WrapWithOverflow" Height="40"/>
-                <TextBlock Text="Вопрос:"/>
+                <TextBlock Text="Ваш вопрос агенту 1:"/>
                 <TextBox Text="{Binding Question, UpdateSourceTrigger=PropertyChanged}" TextWrapping="WrapWithOverflow" Height="60"/>
                 <StackPanel Orientation="Horizontal" Margin="0,6">
                     <Button Height="30" 
+                            Padding="6"
                             Cursor="Hand"
-                            Command="{Binding QuestionCommand}">Задать вопрос</Button>
+                            Command="{Binding QuestionCommand}">Задать вопрос агенту</Button>
                 </StackPanel>
-                <TextBlock Text="Ответ:"/>
-                <TextBox Text="{Binding Answer}" TextWrapping="WrapWithOverflow" Height="200"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Grid.Column="0" Text="Ответ 1-го агента:"/>
+                        <TextBox Grid.Column="0" Text="{Binding Answer1}" TextWrapping="WrapWithOverflow" Height="600"/>
+                        <Button Height="40"
+                                Width="200"
+                                Padding="6"
+                                Cursor="Hand"
+                                Command="{Binding Agent1QuestionCommand}">Ответ агента 1 второму агенту</Button>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Grid.Column="0" Text="Ответ 2-го агента:"/>
+                        <TextBox Grid.Column="0" Text="{Binding Answer2}" TextWrapping="WrapWithOverflow" Height="600"/>
+                        <Button Height="40"
+                                Width="200"
+                                Padding="6"
+                                Cursor="Hand"
+                                Command="{Binding Agent2QuestionCommand}">Ответ агента 2 первому агенту</Button>
+                    </StackPanel>
+                </Grid>
             </StackPanel>
-
         </Grid>
     </DockPanel>
 </Window>

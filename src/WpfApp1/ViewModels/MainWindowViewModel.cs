@@ -20,12 +20,89 @@ public class MainWindowViewModel : Base.ViewModelBase
     {
         get => field;
         set => Set(ref field, value);
-    } = "Какая сегодня погода?";
+    } = "Привет!";
 
     public ICommand QuestionCommand => field ??=
-        new LambdaCommand(OnQuestionCommandExecuted, CanQuestionCommandExecute);
-    private bool CanQuestionCommandExecute(object? _) => string.IsNullOrEmpty(Question) == false;
+        new LambdaCommand(OnQuestionCommandExecuted);
     private async void OnQuestionCommandExecuted(object? _)
+    {
+        var endpoint = "https://polza.ai/api/v1";
+        var model = "qwen/qwen3.5-9b";
+        //var model = "deepseek/deepseek-v4.1-flash";
+        var apiKey = "pza_Qog-GF_ZAd0lW0OJEH2_GK5_IJaxGbiN"; // не забывать каждый раз активировать ключ для использования и отключать его потом
+        //var endpoint = "http://localhost:11434/v1";
+        //var model = "qwen2.5:latest";
+        //var apiKey = "ollama";
+
+        var aiAgent = new OpenAIClient(new ApiKeyCredential(apiKey), new OpenAIClientOptions { Endpoint = new Uri(endpoint) })
+            .GetChatClient(model)
+            .AsAIAgent(instructions: Instruction);
+
+        var question = Question;
+        if (string.IsNullOrEmpty(question))
+        {
+            return;
+        };
+
+        try
+        {
+            var answer = await aiAgent.RunAsync(question);
+            Answer1 = "qwen/qwen3.5-9b : " + answer.Text;
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"Ошибка: {ex}", "Ошибка при выполнении запроса");
+        }
+    }
+
+    public string Answer1
+    {
+        get => field;
+        set => Set(ref field, value);
+    } = "Привет!";
+
+    public ICommand Agent1QuestionCommand => field ??=
+        new LambdaCommand(OnAgent1QuestionCommandExecuted);
+    private async void OnAgent1QuestionCommandExecuted(object? _)
+    {
+        var endpoint = "https://polza.ai/api/v1";
+        var model = "qwen/qwen3.5-9b";
+        //var model = "deepseek/deepseek-v4.1-flash";
+        var apiKey = "pza_Qog-GF_ZAd0lW0OJEH2_GK5_IJaxGbiN"; // не забывать каждый раз активировать ключ для использования и отключать его потом
+        //var endpoint = "http://localhost:11434/v1";
+        //var model = "qwen2.5:latest";
+        //var apiKey = "ollama";
+
+        var aiAgent = new OpenAIClient(new ApiKeyCredential(apiKey), new OpenAIClientOptions { Endpoint = new Uri(endpoint) })
+            .GetChatClient(model)
+            .AsAIAgent(instructions: Instruction);
+
+        var question = Answer2;
+        if (string.IsNullOrEmpty(question))
+        {
+            return;
+        };
+
+        try
+        {
+            var answer = await aiAgent.RunAsync(question);
+            Answer1 = "qwen3.5-9b : " + answer.Text;
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"Ошибка: {ex}", "Ошибка при выполнении запроса");
+        }
+    }
+
+    public string Answer2
+    {
+        get => field;
+        set => Set(ref field, value);
+    } = "Привет!";
+
+    public ICommand Agent2QuestionCommand => field ??=
+        new LambdaCommand(OnAgent2QuestionCommandExecuted);
+    private async void OnAgent2QuestionCommandExecuted(object? _)
     {
         var endpoint = "https://polza.ai/api/v1";
         //var model = "qwen/qwen3.5-9b";
@@ -39,26 +116,23 @@ public class MainWindowViewModel : Base.ViewModelBase
             .GetChatClient(model)
             .AsAIAgent(instructions: Instruction);
 
-        var question = Question;
+        var question = Answer1;
         if (string.IsNullOrEmpty(question))
+        {
             return;
+        }
+        ;
 
         try
         {
             var answer = await aiAgent.RunAsync(question);
-            Answer = answer.Text;
+            Answer2 = "deepseek/deepseek-v4.1-flash : " + answer.Text;
         }
         catch (Exception ex)
         {
             MessageBox.Show($"Ошибка: {ex}", "Ошибка при выполнении запроса");
         }
     }
-
-    public string Answer
-    {
-        get => field;
-        set => Set(ref field, value);
-    } = string.Empty;
 
     #region Вспомогательное
 
@@ -69,7 +143,7 @@ public class MainWindowViewModel : Base.ViewModelBase
     {
         get => field;
         set => Set(ref field, value);
-    } = "Опытно-экспериментальный блокнот";
+    } = "Опытно-экспериментальное приложение по работе с агентами";
 
     /// <summary>
     /// Закрыть приложение
