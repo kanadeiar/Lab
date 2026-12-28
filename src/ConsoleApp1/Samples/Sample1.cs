@@ -9,9 +9,12 @@ public static class Sample1
 {
     public static async Task LocalEasySample()
     {
-        var endpoint = "http://localhost:11434/v1";
-        var model = "qwen2.5:latest";
-        var apiKey = "ollama";
+        var endpoint = "https://polza.ai/api/v1";
+        var model = "qwen/qwen3.5-9b";
+        var apiKey = "pza_YNAP8GMFkvfdrZJD4Jfkg5CW8UsGEWiS";
+        //var endpoint = "http://localhost:11434/v1";
+        //var model = "qwen2.5:latest";
+        //var apiKey = "ollama";
 
         var aiAgent = new OpenAIClient(new ApiKeyCredential(apiKey), new OpenAIClientOptions { Endpoint = new Uri(endpoint) })
             .GetChatClient(model)
