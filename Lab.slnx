@@ -6,6 +6,7 @@
     <Project Path="src/ConsoleAppFileMemory/ConsoleAppFileMemory.csproj" Id="e9c58720-c01b-4a17-84df-b020417d85c8" />
     <Project Path="src/ConsoleAppLesson5_1/ConsoleAppLesson5_1.csproj" Id="cbf3dcb4-f022-4abc-9eae-171a9db82ac4" />
     <Project Path="src/ConsoleAppLesson5_2/ConsoleAppLesson5_2.csproj" Id="ca3a6305-cfb7-45c0-b9c3-99fb829f2b1c" />
+    <Project Path="src/ConsoleAppLesson5_3/ConsoleAppLesson5_3.csproj" Id="19a3aa14-5e6a-444f-828e-d616e87887ce" />
     <Project Path="src/ConsoleAppStudentCard/ConsoleAppStudentCard.csproj" Id="f16fdd3d-ab95-4085-9cf6-dd25b6e7145f" />
     <Project Path="src/ConsoleAppTestDatabase/ConsoleAppTestDatabase.csproj" Id="575ca6e7-9dd8-4f89-a97f-73b8dd0aeb50" />
     <Project Path="src/WebApplication1/WebApplication1.csproj" Id="c622b45a-3371-4b3d-a9f3-b499624bc9ef" />
