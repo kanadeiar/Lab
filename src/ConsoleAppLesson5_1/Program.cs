@@ -57,7 +57,7 @@ await foreach (var workEvent in run.WatchStreamAsync())
 Console.WriteLine("Конец.");
 
 ConsoleHelper.PrintFooter("\nБлагодарим за использование! Нажмите любую кнопку для выхода...");
-Console.ReadKey();
+
 
 
 public record LessonDraft(
