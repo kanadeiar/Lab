@@ -5,10 +5,11 @@ namespace ConsoleAppTestDatabase;
 
 public class DatabaseLab
 {
+    //const string connectionString = "Data Source = ASUTP\\SQLEXPRESS; Database = Sample; Integrated Security = True; Trust Server Certificate = True;";
+    const string connectionString = "Data Source=(localdb)\\MSSQLLocalDB; Database = Sample; Integrated Security=True; Trust Server Certificate = True;";
+
     public static async Task ReadAllTableFromDatabaseSample()
     {
-        string connectionString = "Data Source = ASUTP\\SQLEXPRESS; Database = Sample; Integrated Security = True; Trust Server Certificate = True;";
-
         using var connection = new SqlConnection(connectionString);
 
         try
@@ -60,8 +61,6 @@ public class DatabaseLab
 
     public static async Task InsertOnesValuesSample()
     {
-        string connectionString = "Data Source = ASUTP\\SQLEXPRESS; Database = Sample; Integrated Security = True; Trust Server Certificate = True;";
-
         using var connection = new SqlConnection(connectionString);
 
         try
@@ -97,8 +96,6 @@ public class DatabaseLab
 
     public static async Task CountValuesSample() 
     {
-        string connectionString = "Data Source = ASUTP\\SQLEXPRESS; Database = Sample; Integrated Security = True; Trust Server Certificate = True;";
-
         using var connection = new SqlConnection(connectionString);
 
         try
@@ -133,8 +130,6 @@ public class DatabaseLab
 
     public static async Task DeleteOneValueSample()
     {
-        string connectionString = "Data Source = ASUTP\\SQLEXPRESS; Database = Sample; Integrated Security = True; Trust Server Certificate = True;";
-
         using var connection = new SqlConnection(connectionString);
 
         try
